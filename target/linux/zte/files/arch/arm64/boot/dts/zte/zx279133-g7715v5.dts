@@ -232,6 +232,17 @@
 		full-duplex;
 	};
 
+	/*
+	 * Upstream PON ONU interface on I2C0 (/dev/i2c-0, GN28L97 BOSA).
+	 * Keep p2-2 in its firmware mux state (handled by the G7715V5 PON
+	 * quirk) instead of claiming pon_ben_pins at probe.
+	 */
+	pon_port: pon {
+		compatible = "zte,zx279133-pon", "zte,zx279133-sg351-pon";
+		interrupts = <GIC_SPI 6 IRQ_TYPE_LEVEL_HIGH>;
+		txp-gpios = <&gpio2 2 GPIO_ACTIVE_LOW>;
+	};
+
 	ge-ports {
 		compatible = "zte,zx279133-direct-ge-ports";
 		#address-cells = <1>;
